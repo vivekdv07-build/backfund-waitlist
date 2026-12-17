@@ -403,7 +403,7 @@ export default function WaitlistForm({ role, onRoleChange, step, onStepChange })
                 onChange={(e) => updateField('consent', e.target.checked)}
               />
               <label htmlFor="consent">
-                I agree to Matchroom storing the details I submit so it can add me to the waitlist,
+                I agree to Backfund storing the details I submit so it can add me to the waitlist,
                 contact me about the waitlist and launch, and use my answers to understand what
                 business owners and investors need. Joining doesn’t share my details with any other
                 user. I’m 18 or older and based in India. I’ve read the{' '}
@@ -431,7 +431,7 @@ export default function WaitlistForm({ role, onRoleChange, step, onStepChange })
                 onChange={(e) => updateField('marketing_opt_in', e.target.checked)}
               />
               <label htmlFor="marketing_opt_in">
-                (Optional) Send me occasional Matchroom product updates and newsletters. I can
+                (Optional) Send me occasional Backfund product updates and newsletters. I can
                 unsubscribe at any time.
               </label>
             </div>
@@ -888,7 +888,7 @@ export default function WaitlistForm({ role, onRoleChange, step, onStepChange })
         <h3>You’re on the list.</h3>
         <p id="success-msg">
           {successData
-            ? `We’ll email you at ${successData.email} about Matchroom’s launch. Nothing else is needed from you right now.`
+            ? `We’ll email you at ${successData.email} about Backfund’s launch. Nothing else is needed from you right now.`
             : ''}
         </p>
         <p id="success-count" className="count" hidden={!countMessage}>
@@ -896,7 +896,7 @@ export default function WaitlistForm({ role, onRoleChange, step, onStepChange })
         </p>
         <p>
           Joining doesn’t guarantee an introduction, investment or funding. We’ll be in touch about
-          Matchroom’s launch.
+          Backfund’s launch.
         </p>
       </div>
     </div>

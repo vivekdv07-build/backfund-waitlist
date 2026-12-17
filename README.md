@@ -1,8 +1,8 @@
-# Matchroom Waitlist
+# Backfund Waitlist
 
-Matchroom is being built to introduce Indian business owners seeking funding to Indian investors looking for businesses. This repository contains **only the waitlist website and its backend** (no active user accounts, profiles, matching, discovery, or messaging).
+Backfund is being built to introduce Indian business owners seeking funding to Indian investors looking for businesses. This repository contains **only the waitlist website and its backend** (no active user accounts, profiles, matching, discovery, or messaging).
 
-Matchroom is an introduction platform only. It does not invest, handle money, provide investment advice or recommendations, take equity, or guarantee introductions, investment, or funding. Any matching or introductions are planned for after launch and require permission from both sides.
+Backfund is an introduction platform only. It does not invest, handle money, provide investment advice or recommendations, take equity, or guarantee introductions, investment, or funding. Any matching or introductions are planned for after launch and require permission from both sides.
 
 ---
 
@@ -46,7 +46,7 @@ cp .env.example .env.local
 | `TOKEN_SIGNING_SECRET` | 64-char hex HMAC secret for signing confirmation and unsubscribe tokens. |
 | `CRON_SECRET` | Bearer secret authorizing `GET /api/cron/retention`. |
 | `RESEND_API_KEY` | Resend server API key. |
-| `RESEND_FROM_EMAIL` | Verified sender address (e.g., `Matchroom <waitlist@example.com>`). |
+| `RESEND_FROM_EMAIL` | Verified sender address (e.g., `Backfund <waitlist@example.com>`). |
 | `PRIVACY_ALERT_TO` | Owner inbox that receives privacy-request notifications. |
 | `SITE_URL` | Exact public origin without trailing slash (e.g., `http://localhost:5173` locally, `https://waitlist.yourdomain.com` in production). |
 | `REQUIRE_CONFIRMATION` | Optional (`true` by default). Set `false` only if disabling double opt-in. |
@@ -157,7 +157,7 @@ If a secret may have been exposed or during scheduled rotation:
 
 Before collecting real user data, publish Privacy Policy, Terms of Use, and Grievance Officer contact details (reviewed by qualified counsel, including Indian DPDP Act readiness). Your Privacy Policy must accurately disclose:
 - What waitlist data is collected (role, name, email, optional city/phone, role preferences, expectations, consent timestamp/version, marketing preference).
-- Why it is collected (waitlist registration, email confirmation, understanding demand before launch, and optional updates if opted in) and that Matchroom is an introduction platform only.
+- Why it is collected (waitlist registration, email confirmation, understanding demand before launch, and optional updates if opted in) and that Backfund is an introduction platform only.
 - Retention windows (unconfirmed vs. confirmed durations) and how to request access, export, correction, deletion, or withdrawal.
 - Service providers / processors actually enabled: **Vercel** (hosting/serverless compute), **Supabase** (PostgreSQL database), **Resend** (transactional email delivery), and **Cloudflare** (DNS / network routing if enabled), along with accurate data-transfer disclosures matching your configured account regions and DPAs.
 

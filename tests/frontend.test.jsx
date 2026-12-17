@@ -9,7 +9,7 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-describe('Matchroom v6 React waitlist UI', () => {
+describe('Backfund v6 React waitlist UI', () => {
   it('supports hero CTA role selection, Step 1 validation, conditional Other fields, Back preservation, and Investor count threshold', async () => {
     const user = userEvent.setup();
     const fetchSpy = vi.spyOn(globalThis, 'fetch').mockResolvedValue({
@@ -37,7 +37,7 @@ describe('Matchroom v6 React waitlist UI', () => {
     // Fill Step 1
     await user.type(screen.getByLabelText('Full name'), 'Sonia Kulkarni');
     await user.type(screen.getByLabelText('Email'), 'sonia@example.com');
-    await user.click(screen.getByLabelText(/I agree to Matchroom storing the details I submit/i));
+    await user.click(screen.getByLabelText(/I agree to Backfund storing the details I submit/i));
     await user.click(screen.getByRole('button', { name: 'Continue' }));
 
     expect(screen.getByText('Step 2 of 2 · Optional details')).toBeInTheDocument();
@@ -96,7 +96,7 @@ describe('Matchroom v6 React waitlist UI', () => {
 
     await user.type(screen.getByLabelText('Full name'), 'Devansh Gupta');
     await user.type(screen.getByLabelText('Email'), 'devansh@example.com');
-    await user.click(screen.getByLabelText(/I agree to Matchroom storing the details I submit/i));
+    await user.click(screen.getByLabelText(/I agree to Backfund storing the details I submit/i));
     await user.click(screen.getByRole('button', { name: 'Continue' }));
 
     await user.type(screen.getByLabelText('City'), 'Bengaluru');

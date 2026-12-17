@@ -15,7 +15,7 @@ export default function App() {
       <div className="bar">
         <div className="wrap">
           <a className="logo" href="#top">
-            Matchroom
+            Backfund
           </a>
           <nav aria-label="Main">
             <a className="link" href="#how">
@@ -44,7 +44,7 @@ export default function App() {
             <div>
               <h1>Connect with the right investor, or the right business.</h1>
               <p className="sub">
-                Matchroom is being built to connect Indian business owners seeking capital with
+                Backfund is being built to connect Indian business owners seeking capital with
                 investors looking for businesses to back, bringing both sides together based on
                 their interests and requirements. We don&apos;t invest, provide investment advice or
                 take equity.
@@ -141,12 +141,12 @@ export default function App() {
           <div className="wrap">
             <h2>We believe in transparency</h2>
             <p className="sub">
-              Matchroom is at the waitlist stage. Items marked “Planned” are what we intend to offer
+              Backfund is at the waitlist stage. Items marked “Planned” are what we intend to offer
               after launch. They are not available yet.
             </p>
             <div className="scope">
               <div className="yes">
-                <h3>What Matchroom does</h3>
+                <h3>What Backfund does</h3>
                 <ul>
                   <li>
                     <span className="when now">Today</span>Collects waitlist registrations to
@@ -167,9 +167,9 @@ export default function App() {
                 </ul>
               </div>
               <div className="no">
-                <h3>What Matchroom does not</h3>
+                <h3>What Backfund does not</h3>
                 <ul>
-                  <li>No investments or financial transactions take place on Matchroom.</li>
+                  <li>No investments or financial transactions take place on Backfund.</li>
                   <li>
                     We don’t give investment advice. All investment decisions are made independently
                     by the people involved.
@@ -188,19 +188,19 @@ export default function App() {
         {/* HOW */}
         <section id="how">
           <div className="wrap">
-            <h2>How Matchroom work&apos;s</h2>
+            <h2>How Backfund work&apos;s</h2>
             <div className="steps">
               <div className="step">
                 <div className="n">1</div>
                 <h3>Join the waitlist</h3>
                 <p>
                   Share your basic details below. Extra questions are optional. We’ll email you
-                  when Matchroom launches.
+                  when Backfund launches.
                 </p>
               </div>
               <div className="step">
                 <div className="n">2</div>
-                <h3>Help shape Matchroom</h3>
+                <h3>Help shape Backfund</h3>
                 <p>
                   We use waitlist responses to understand what business owners and investors need
                   from a service like this.
@@ -210,7 +210,7 @@ export default function App() {
                 <div className="n">3</div>
                 <h3>Meet the right people, after launch</h3>
                 <p>
-                  Once Matchroom launches, we plan to introduce you to people who fit your
+                  Once Backfund launches, we plan to introduce you to people who fit your
                   requirements. Your details are shared only with your permission.
                 </p>
               </div>
@@ -231,7 +231,7 @@ export default function App() {
               <div>
                 <h3>Be clear about what this is</h3>
                 <p>
-                  Matchroom is a waitlist today. We’re collecting interest and learning what both
+                  Backfund is a waitlist today. We’re collecting interest and learning what both
                   sides need. We aren’t verifying or matching anyone yet.
                 </p>
               </div>
@@ -265,7 +265,7 @@ export default function App() {
             <h2>Join the waitlist</h2>
             <p className="sub">
               We’re collecting registrations to learn who is looking for capital and who is looking
-              to invest, and to tell you when Matchroom launches. Only your name and email are
+              to invest, and to tell you when Backfund launches. Only your name and email are
               required. Every other question is optional, and we don’t need any documents or bank
               details at this stage.
             </p>
@@ -282,14 +282,14 @@ export default function App() {
                 <ol>
                   <li>
                     <strong>We record your registration.</strong> Your details are stored so we can
-                    contact you about Matchroom.
+                    contact you about Backfund.
                   </li>
                   <li>
                     <strong>We learn what people need.</strong> Your answers help us understand what
                     business owners and investors are looking for.
                   </li>
                   <li>
-                    <strong>We email you at launch.</strong> We’ll let you know when Matchroom is
+                    <strong>We email you at launch.</strong> We’ll let you know when Backfund is
                     ready.
                   </li>
                 </ol>
@@ -307,15 +307,15 @@ export default function App() {
           <div className="wrap">
             <h2>FAQ</h2>
             <details>
-              <summary>What is Matchroom?</summary>
+              <summary>What is Backfund?</summary>
               <p>
-                Matchroom is being built to connect business owners looking for capital with
+                Backfund is being built to connect business owners looking for capital with
                 investors looking for business opportunities, based on what each side is looking
                 for, without taking any equity.
               </p>
             </details>
             <details>
-              <summary>Is Matchroom live yet?</summary>
+              <summary>Is Backfund live yet?</summary>
               <p>
                 Not yet. We’re at the waitlist stage, collecting registrations to understand
                 interest and what both sides need. Joining the waitlist doesn’t guarantee an
@@ -336,7 +336,7 @@ export default function App() {
               </p>
             </details>
             <details>
-              <summary>How will Matchroom connect business owners and investors?</summary>
+              <summary>How will Backfund connect business owners and investors?</summary>
               <p>
                 After launch, we aim to identify relevant connections based on the requirements and
                 preferences both sides share. When both parties are interested and agree, we plan to
@@ -344,9 +344,9 @@ export default function App() {
               </p>
             </details>
             <details>
-              <summary>Does Matchroom give investment advice or handle money?</summary>
+              <summary>Does Backfund give investment advice or handle money?</summary>
               <p>
-                No. Matchroom doesn’t provide investment advice or recommendations, and doesn’t
+                No. Backfund doesn’t provide investment advice or recommendations, and doesn’t
                 handle funds or transactions. Investment discussions, negotiations and transactions
                 happen independently between the parties.
               </p>
@@ -374,9 +374,9 @@ export default function App() {
               </div>
               <div>
                 <h3>Vivek D V</h3>
-                <p className="role">Founder, Matchroom</p>
+                <p className="role">Founder, Backfund</p>
                 <p>
-                  I’m building Matchroom to make it easier for Indian business owners and investors
+                  I’m building Backfund to make it easier for Indian business owners and investors
                   to find each other. It’s at the waitlist stage today. I’m collecting registrations
                   to learn who is looking for what before building further.
                 </p>
@@ -389,10 +389,10 @@ export default function App() {
       <footer>
         <div className="wrap">
           <a className="logo" href="#top">
-            Matchroom
+            Backfund
           </a>
           <p>
-            Matchroom is an introduction platform, not an investment adviser, stockbroker or
+            Backfund is an introduction platform, not an investment adviser, stockbroker or
             investment intermediary. We do not provide investment advice, handle funds, take equity
             or participate in transactions between users. All investment decisions and transactions
             are made independently by the parties involved.
@@ -404,7 +404,7 @@ export default function App() {
             <a href="cookies.html">Cookie Policy</a>
             <a href="mailto:hello@example.com">hello@example.com</a>
           </div>
-          <p>© 2026 Matchroom</p>
+          <p>© 2026 Backfund</p>
         </div>
       </footer>
     </>

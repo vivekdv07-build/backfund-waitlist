@@ -1,4 +1,4 @@
-// Shared constants, field allowlists, and exact wording from the Matchroom v6 waitlist page.
+// Shared constants, field allowlists, and exact wording from the Backfund v6 waitlist page.
 // Both the React frontend and Vercel API validation import from this single source of truth.
 
 export const CONSENT_VERSION = '2026-12-v6';

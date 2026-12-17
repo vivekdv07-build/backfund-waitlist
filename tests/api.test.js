@@ -17,7 +17,7 @@ const TEST_CONFIG = {
   tokenSigningSecret: 'b'.repeat(64),
   cronSecret: 'c'.repeat(64),
   resendApiKey: 're_test_key',
-  resendFromEmail: 'Matchroom <waitlist@example.com>',
+  resendFromEmail: 'Backfund <waitlist@example.com>',
   privacyAlertTo: 'privacy@example.com',
   siteUrl: 'https://waitlist.example.com',
   requireConfirmation: true,

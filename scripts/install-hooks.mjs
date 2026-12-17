@@ -15,7 +15,7 @@ fs.mkdirSync(hooksDir, { recursive: true });
 const preCommitPath = path.join(hooksDir, 'pre-commit');
 const hookScript = `#!/bin/sh
 set -e
-echo "Running Matchroom secret scanner..."
+echo "Running Backfund secret scanner..."
 node scripts/scan-secrets.mjs
 `;
 

@@ -31,7 +31,7 @@ function renderStatusPage({ title, message, siteUrl, isSuccess }) {
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>${escapeHtml(title)} — Matchroom</title>
+  <title>${escapeHtml(title)} — Backfund</title>
   <style>
     body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f8f7f4; color: #1a202c; margin: 0; padding: 32px 16px; }
     main { max-width: 520px; margin: 48px auto; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 32px; }
@@ -44,7 +44,7 @@ function renderStatusPage({ title, message, siteUrl, isSuccess }) {
   <main>
     <h1>${escapeHtml(title)}</h1>
     <p>${escapeHtml(message)}</p>
-    <p><a href="${escapeHtml(siteUrl)}">Return to Matchroom waitlist</a></p>
+    <p><a href="${escapeHtml(siteUrl)}">Return to Backfund waitlist</a></p>
   </main>
 </body>
 </html>`;
@@ -165,7 +165,7 @@ export function createUnsubscribeHandler(deps = {}) {
           renderStatusPage({
             title: 'Unsubscribed',
             message:
-              'You have been unsubscribed from the Matchroom waitlist and will not receive further waitlist emails.',
+              'You have been unsubscribed from the Backfund waitlist and will not receive further waitlist emails.',
             siteUrl: config.siteUrl,
             isSuccess: true
           })

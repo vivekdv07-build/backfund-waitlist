@@ -1,5 +1,5 @@
 -- 001_initial_schema.sql
--- Creates the Matchroom waitlist database schema with strict length checks,
+-- Creates the Backfund waitlist database schema with strict length checks,
 -- UTC timestamps, unique lowercase email enforcement, and audit/rate-limit tables.
 
 CREATE EXTENSION IF NOT EXISTS pgcrypto;
