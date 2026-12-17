@@ -1,0 +1,34 @@
+# Dependencies
+node_modules/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+
+# Build outputs & caches
+dist/
+build/
+.vercel/
+.vite/
+coverage/
+
+# Exports, backups, and user data
+exports/
+backups/
+user-data/
+*.sql.bak
+*.dump
+*.csv
+*.ndjson
+
+# Logs & OS files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
