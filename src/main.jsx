@@ -1,5 +1,6 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
+import { Analytics } from '@vercel/analytics/react';
 
 const legalPages = new Set(['privacy.html', 'terms.html', 'cookies.html', 'grievance.html']);
 const currentPage = window.location.pathname.split('/').pop().toLowerCase();
@@ -15,5 +16,6 @@ const [{ default: Page }] = await Promise.all([
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <Page />
+    <Analytics />
   </StrictMode>
 );
