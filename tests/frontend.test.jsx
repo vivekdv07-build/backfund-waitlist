@@ -38,6 +38,7 @@ describe('Backfund v6 React waitlist UI', () => {
     await user.type(screen.getByLabelText('Full name'), 'Sonia Kulkarni');
     await user.type(screen.getByLabelText('Email'), 'sonia@example.com');
     await user.click(screen.getByLabelText(/I agree to Backfund storing the details I submit/i));
+    await user.click(screen.getByLabelText(/18 or older and based in India/i));
     await user.click(screen.getByRole('button', { name: 'Continue' }));
 
     expect(screen.getByText('Step 2 of 2 · Optional details')).toBeInTheDocument();
@@ -97,6 +98,7 @@ describe('Backfund v6 React waitlist UI', () => {
     await user.type(screen.getByLabelText('Full name'), 'Devansh Gupta');
     await user.type(screen.getByLabelText('Email'), 'devansh@example.com');
     await user.click(screen.getByLabelText(/I agree to Backfund storing the details I submit/i));
+    await user.click(screen.getByLabelText(/18 or older and based in India/i));
     await user.click(screen.getByRole('button', { name: 'Continue' }));
 
     await user.type(screen.getByLabelText('City'), 'Bengaluru');

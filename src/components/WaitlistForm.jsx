@@ -20,6 +20,7 @@ const INITIAL_STATE = {
   name: '',
   email: '',
   consent: false,
+  ageConfirmed: false,
   marketing_opt_in: false,
   'bot-field': '',
   city: '',
@@ -56,7 +57,7 @@ function prefersReducedMotion() {
 
 export default function WaitlistForm({ role, onRoleChange, step, onStepChange }) {
   const [form, setForm] = useState(INITIAL_STATE);
-  const [errors, setErrors] = useState({ name: '', email: '', consent: '' });
+  const [errors, setErrors] = useState({ name: '', email: '', consent: '', ageConfirmed: '' });
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState('');
   const [successData, setSuccessData] = useState(null);
@@ -65,6 +66,7 @@ export default function WaitlistForm({ role, onRoleChange, step, onStepChange })
   const nameRef = useRef(null);
   const emailRef = useRef(null);
   const consentRef = useRef(null);
+  const ageRef = useRef(null);
   const cityRef = useRef(null);
   const successRef = useRef(null);
 
@@ -93,7 +95,7 @@ export default function WaitlistForm({ role, onRoleChange, step, onStepChange })
       if (fieldName === 'biggest_problem' && value !== 'Other') next.biggest_problem_other = '';
       return next;
     });
-    if (fieldName === 'name' || fieldName === 'email' || fieldName === 'consent') {
+    if (fieldName === 'name' || fieldName === 'email' || fieldName === 'consent' || fieldName === 'ageConfirmed') {
       setErrors((prev) => ({ ...prev, [fieldName]: '' }));
     }
     if (submitError) setSubmitError('');
@@ -115,7 +117,7 @@ export default function WaitlistForm({ role, onRoleChange, step, onStepChange })
   }
 
   function validateStep1() {
-    const nextErr = { name: '', email: '', consent: '' };
+    const nextErr = { name: '', email: '', consent: '', ageConfirmed: '' };
     let firstBadRef = null;
 
     if (!form.name.trim()) {
@@ -129,6 +131,11 @@ export default function WaitlistForm({ role, onRoleChange, step, onStepChange })
     if (!form.consent) {
       nextErr.consent = 'Please tick the box to agree before joining.';
       firstBadRef = firstBadRef || consentRef;
+    }
+
+    if (!form.ageConfirmed) {
+      nextErr.ageConfirmed = 'Please confirm that you’re 18 or older and based in India.';
+      firstBadRef = firstBadRef || ageRef;
     }
 
     setErrors(nextErr);
@@ -157,7 +164,7 @@ export default function WaitlistForm({ role, onRoleChange, step, onStepChange })
       role,
       name: form.name,
       email: form.email,
-      consent: form.consent,
+      consent: form.consent && form.ageConfirmed,
       marketing_opt_in: form.marketing_opt_in,
       'bot-field': form['bot-field']
     };
@@ -406,7 +413,27 @@ export default function WaitlistForm({ role, onRoleChange, step, onStepChange })
                 I agree to Backfund storing the details I submit so it can add me to the waitlist,
                 contact me about the waitlist and launch, and use my answers to understand what
                 business owners and investors need. Joining doesn’t share my details with any other
-                user. I’m 18 or older and based in India. I’ve read the{' '}
+                user.
+              </label>
+            </div>
+            <p className="err" id="consent-err" hidden={!errors.consent}>
+              {errors.consent}
+            </p>
+
+            <div className="check" style={{ marginTop: 12 }}>
+              <input
+                ref={ageRef}
+                type="checkbox"
+                id="ageConfirmed"
+                name="ageConfirmed"
+                required
+                aria-describedby="age-err"
+                aria-invalid={errors.ageConfirmed ? 'true' : undefined}
+                checked={form.ageConfirmed}
+                onChange={(e) => updateField('ageConfirmed', e.target.checked)}
+              />
+              <label htmlFor="ageConfirmed">
+                I’m 18 or older and based in India. I’ve read the{' '}
                 <a href="privacy.html" target="_blank" rel="noopener">
                   Privacy Policy
                 </a>{' '}
@@ -417,8 +444,8 @@ export default function WaitlistForm({ role, onRoleChange, step, onStepChange })
                 .
               </label>
             </div>
-            <p className="err" id="consent-err" hidden={!errors.consent}>
-              {errors.consent}
+            <p className="err" id="age-err" hidden={!errors.ageConfirmed}>
+              {errors.ageConfirmed}
             </p>
 
             <div className="check" style={{ marginTop: 12 }}>
