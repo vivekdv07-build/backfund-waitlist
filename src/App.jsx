@@ -187,7 +187,7 @@ export default function App() {
         {/* HOW */}
         <section id="how">
           <div className="wrap">
-            <h2>How Backfund work&apos;s</h2>
+            <h2>How Backfund works</h2>
             <div className="steps">
               <div className="step">
                 <div className="n">1</div>
