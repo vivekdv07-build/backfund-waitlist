@@ -145,7 +145,7 @@ export default function App() {
             </p>
             <div className="scope">
               <div className="yes">
-                <h3>What Backfund does</h3>
+                <h3>What Backfund offers</h3>
                 <ul>
                   <li>
                     <span className="when now">Today</span>Collects waitlist registrations to
@@ -166,7 +166,7 @@ export default function App() {
                 </ul>
               </div>
               <div className="no">
-                <h3>What Backfund does not</h3>
+                <h3>What Backfund doesn&apos;t offer</h3>
                 <ul>
                   <li>No investments or financial transactions take place on Backfund.</li>
                   <li>
