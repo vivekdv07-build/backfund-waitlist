@@ -396,12 +396,15 @@ export default function App() {
             or participate in transactions between users. All investment decisions and transactions
             are made independently by the parties involved.
           </p>
+          <div className="footer-contacts">
+            <p>Contact: <a href="mailto:hello@backfund.in">hello@backfund.in</a></p>
+            <p>Grievance Officer: Vivek D V · <a href="mailto:grievance@backfund.in">grievance@backfund.in</a></p>
+          </div>
           <div className="flinks">
             <a href="privacy.html">Privacy Policy</a>
             <a href="terms.html">Terms of Use</a>
             <a href="grievance.html">Grievance Redressal</a>
             <a href="cookies.html">Cookie Policy</a>
-            <a href="mailto:hello@example.com">hello@example.com</a>
           </div>
           <p>© 2026 Backfund</p>
         </div>

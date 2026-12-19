@@ -1158,3 +1158,6 @@ footer a {
 footer p:last-child {
   margin: 0;
 }
+
+.footer-contacts { margin: 16px 0; }
+.footer-contacts p { margin: 0; }

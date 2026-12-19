@@ -14,3 +14,6 @@ p{margin:0 0 1em}ul,ol{padding-left:1.3em;margin:0 0 1.1em}li{margin:.35em 0}
 em{color:var(--muted)}
 footer{background:var(--dark);color:var(--dark-text);padding:32px 0;font-size:.92rem}footer a{color:#fff}
 .flinks{display:flex;flex-wrap:wrap;gap:8px 22px;margin-bottom:12px}footer p{margin:0}
+
+.footer-contacts { margin: 16px 0; }
+.footer-contacts p { margin: 0; }
