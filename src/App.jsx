@@ -85,7 +85,6 @@ export default function App() {
                 className="match"
                 aria-label="Illustrative example of a possible match between a business and an investor"
               >
-                <p className="ex-tag">Illustrative example</p>
                 <div className="pcard">
                   <span className="role">Business owner</span>
                   <b>Sample Foods Pvt Ltd</b>
