@@ -375,9 +375,10 @@ export default function App() {
                 <h3>Vivek D V</h3>
                 <p className="role">Founder, Backfund</p>
                 <p>
-                  I’m building Backfund to make it easier for Indian business owners and investors
-                  to find each other. It’s at the waitlist stage today. I’m collecting registrations
-                  to learn who is looking for what before building further.
+                  My goal is to build a platform that helps
+                  Indian business owners and investors discover connections aligned with their
+                  interests. We’re beginning with a waitlist to learn about their challenges,
+                  understand their expectations, and shape the platform around those insights.
                 </p>
               </div>
             </div>
