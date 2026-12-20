@@ -60,7 +60,11 @@ export default function WaitlistForm({ role, onRoleChange, step, onStepChange })
   const [errors, setErrors] = useState({ name: '', email: '', consent: '', ageConfirmed: '' });
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState('');
-  const [successData, setSuccessData] = useState(null);
+  const [successData, setSuccessData] = useState(() =>
+    new URLSearchParams(window.location.search).get('joined') === '1'
+      ? { returning: true, before: null }
+      : null
+  );
 
   const cardRef = useRef(null);
   const nameRef = useRef(null);
@@ -245,6 +249,11 @@ export default function WaitlistForm({ role, onRoleChange, step, onStepChange })
         email: form.email.trim(),
         before: typeof data?.before === 'number' ? Math.floor(data.before) : null
       });
+      const joinedUrl = new URL(window.location.href);
+      joinedUrl.searchParams.set('joined', '1');
+      joinedUrl.hash = 'join';
+      window.history.replaceState(window.history.state, '', joinedUrl);
+
       if (typeof cardRef.current?.scrollIntoView === 'function') {
         cardRef.current.scrollIntoView({
           behavior: prefersReducedMotion() ? 'auto' : 'smooth',
@@ -914,9 +923,11 @@ export default function WaitlistForm({ role, onRoleChange, step, onStepChange })
       >
         <h3>You’re on the list.</h3>
         <p id="success-msg">
-          {successData
-            ? `We’ll email you at ${successData.email} about Backfund’s launch. Nothing else is needed from you right now.`
-            : ''}
+          {successData?.returning
+            ? 'Your waitlist registration is complete.'
+            : successData
+              ? `We’ll email you at ${successData.email} about Backfund’s launch. Nothing else is needed from you right now.`
+              : ''}
         </p>
         <p id="success-count" className="count" hidden={!countMessage}>
           {countMessage}
@@ -925,6 +936,8 @@ export default function WaitlistForm({ role, onRoleChange, step, onStepChange })
           Joining doesn’t guarantee an introduction, investment or funding. We’ll be in touch about
           Backfund’s launch.
         </p>
+        <p>Explore the Backfund MVP preview while you wait.</p>
+        <a className="btn" href="/mvp.html">View MVP</a>
       </div>
     </div>
   );

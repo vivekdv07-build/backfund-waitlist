@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Backfund – Frontend preview</title>
+<link rel="stylesheet" href="/mvp/preview.css">
+</head>
+<body>
+<div class="demo">Frontend preview with fictional sample data. Nothing is sent, verified or saved on a server. Changes stay in this browser only. <button class="lk" data-rst="1">Reset demo data</button></div>
+<header class="top"><a class="btn ghost sm return-link" href="/?joined=1#join">Back to waitlist</a>
+  <div class="brand"><span class="mk">B</span><span class="bn">Backfund</span></div>
+  <label class="srch"><span id="si"></span><input id="q" type="search" placeholder="Search by name, sector or city" aria-label="Search"></label>
+  <span class="sp"></span>
+  <div class="sw" role="group" aria-label="Preview as: business or investor"><button data-r="biz" aria-pressed="true">Business</button><button data-r="inv" aria-pressed="false">Investor</button></div>
+  <button class="ib" id="bell" data-v="notifs" aria-label="Notifications"><span id="bi"></span><span class="dot" id="dot" hidden></span></button>
+  <button class="me" id="av" data-v="settings" aria-label="Settings and account"></button>
+</header>
+<div class="app"><nav class="side" id="nav" aria-label="Main menu"></nav><main id="main"></main></div>
+<dialog id="dlg" aria-modal="true"></dialog>
+<div class="toast" id="toast" role="status"></div>
+<script src="/mvp/preview.js" defer></script>
+</body>
+</html>
