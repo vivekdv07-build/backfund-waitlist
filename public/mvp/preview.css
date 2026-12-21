@@ -211,3 +211,6 @@ dialog{margin:auto auto 0;width:100%;max-width:100%;border-radius:16px 16px 0 0;
 
 .return-link{display:inline-flex;align-items:center;text-decoration:none;white-space:nowrap}
 @media(max-width:600px){.return-link{font-size:.72rem;padding:0 6px}.brand{width:auto}}
+
+.brand .mk { display: block; width: 28px; height: 28px; border-radius: 50%; background: none; }
+.brand .bn { width: 94px; height: auto; }

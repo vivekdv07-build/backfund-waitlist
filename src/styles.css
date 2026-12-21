@@ -1195,3 +1195,15 @@ footer p:last-child {
 @media (prefers-reduced-motion: reduce) {
   .waitlist-welcome::backdrop { backdrop-filter: none; }
 }
+
+/* Backfund logo */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: #0B1F3A;
+  line-height: 1;
+}
+.logo img { display: block; width: 104px; height: auto; }
+footer .logo { display: inline-flex; }

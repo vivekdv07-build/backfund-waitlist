@@ -15,8 +15,8 @@ export default function App() {
       <div className="bar">
         <div className="wrap">
           <a className="logo" href="#top">
-            Backfund
-          </a>
+              <img src="/brand/backfund-white.svg" alt="Backfund" />
+            </a>
           <nav aria-label="Main">
             <a className="link" href="#how">
               How it works
@@ -389,8 +389,8 @@ export default function App() {
       <footer>
         <div className="wrap">
           <a className="logo" href="#top">
-            Backfund
-          </a>
+              <img src="/brand/backfund-white.svg" alt="Backfund" />
+            </a>
           <p>
             Backfund is an introduction platform, not an investment adviser, stockbroker or
             investment intermediary. We do not provide investment advice, handle funds, take equity
