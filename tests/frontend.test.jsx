@@ -78,7 +78,7 @@ describe('Backfund v6 React waitlist UI', () => {
     expect(submittedBody.biggest_problem).toBe('Too many pitches that don’t fit');
 
     expect(await screen.findByText('You’re on the list.')).toBeInTheDocument();
-    expect(screen.getByText('6 investors joined the waitlist before you.')).toBeInTheDocument();
+    expect(screen.getByText('6 people joined the waitlist before you.')).toBeInTheDocument();
     expect(screen.getByRole('dialog', { name: 'Registration submitted' })).toBeInTheDocument();
   });
 
@@ -113,9 +113,8 @@ describe('Backfund v6 React waitlist UI', () => {
 
     await user.click(screen.getByRole('button', { name: 'Join the waitlist' }));
     expect(await screen.findByText('You’re on the list.')).toBeInTheDocument();
-    expect(screen.getByText('2 business owners joined the waitlist before you.')).toBeInTheDocument();
-    // The original inline count remains hidden below its threshold.
-    expect(document.getElementById('success-count')).toHaveAttribute('hidden');
+    expect(screen.getByText('2 people joined the waitlist before you.')).toBeInTheDocument();
+    expect(document.getElementById('success-count')).not.toHaveAttribute('hidden');
 
     expect(fetchSpy).toHaveBeenCalledTimes(2);
     const skippedPayload = JSON.parse(fetchSpy.mock.calls[0][1].body);

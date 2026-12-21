@@ -9,7 +9,6 @@ import {
   INVESTOR_SECTOR_OPTIONS,
   INVESTOR_STAGE_OPTIONS,
   INVESTOR_TYPE_OPTIONS,
-  MIN_BEFORE_BY_ROLE,
   SECTOR_OPTIONS
 } from '../../shared/waitlistOptions.js';
 import MultiSelectDropdown from './MultiSelectDropdown.jsx';
@@ -284,29 +283,11 @@ export default function WaitlistForm({ role, onRoleChange, step, onStepChange })
     }
   }
 
-  const welcomeCount = successData?.before;
-  const welcomeRole = successData?.role === 'Investor' ? 'investor' : 'business owner';
-  const welcomeMessage = typeof welcomeCount === 'number' && Number.isFinite(welcomeCount) && welcomeCount >= 0
-    ? welcomeCount + ' ' + welcomeRole + (welcomeCount === 1 ? '' : 's') + ' joined the waitlist before you.'
-    : 'Your waitlist registration is complete.';
-
-  let countMessage = '';
-  if (
-    successData &&
-    successData.before !== null &&
-    successData.before >= MIN_BEFORE_BY_ROLE[successData.role]
-  ) {
-    const n = successData.before;
-    const who =
-      successData.role === 'Investor'
-        ? n === 1
-          ? 'investor'
-          : 'investors'
-        : n === 1
-          ? 'business owner'
-          : 'business owners';
-    countMessage = `${n} ${who} joined the waitlist before you.`;
-  }
+  const count = successData?.before;
+  const countMessage = Number.isSafeInteger(count) && count >= 0
+    ? count + (count === 1 ? ' person' : ' people') + ' joined the waitlist before you.'
+    : '';
+  const welcomeMessage = countMessage || 'Your waitlist registration is complete.';
 
   return (
     <div className="form" id="form-card" ref={cardRef}>

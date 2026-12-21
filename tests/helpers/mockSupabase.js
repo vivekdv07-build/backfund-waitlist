@@ -32,10 +32,12 @@ export function createMockSupabase() {
   function buildQuery(tableName) {
     let op = 'select';
     let payload = null;
+    let countOnly = false;
     const filters = [];
 
     const builder = {
-      select() {
+      select(_columns, options = {}) {
+        countOnly = options.count === 'exact' && options.head === true;
         return builder;
       },
       insert(data) {
@@ -54,6 +56,10 @@ export function createMockSupabase() {
       },
       eq(col, val) {
         filters.push((row) => row[col] === val);
+        return builder;
+      },
+      lt(col, val) {
+        filters.push((row) => row[col] < val);
         return builder;
       },
       ilike(col, val) {
@@ -101,6 +107,7 @@ export function createMockSupabase() {
       const matching = rows.filter((r) => filters.every((fn) => fn(r)));
 
       if (op === 'select') {
+        if (countOnly) return { data: null, count: matching.length, error: null };
         return { data: matching.map((r) => ({ ...r })), error: null };
       }
 

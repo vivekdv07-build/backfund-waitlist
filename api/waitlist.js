@@ -22,6 +22,24 @@ function addDaysIso(days, nowMs = Date.now()) {
   return new Date(nowMs + days * 24 * 60 * 60 * 1000).toISOString();
 }
 
+async function countEarlierRegistrations(supabase, signupId) {
+  try {
+    const { data: signup, error: signupError } = await supabase.from('waitlist_signups')
+      .select('created_at').eq('id', signupId).single();
+    if (signupError || !signup?.created_at) return null;
+    const [earlier, tied] = await Promise.all([
+      supabase.from('waitlist_signups').select('id', { count: 'exact', head: true })
+        .eq('is_test', false).lt('created_at', signup.created_at),
+      supabase.from('waitlist_signups').select('id', { count: 'exact', head: true })
+        .eq('is_test', false).eq('created_at', signup.created_at).lt('id', signupId)
+    ]);
+    if (earlier.error || tied.error || !Number.isSafeInteger(earlier.count) || !Number.isSafeInteger(tied.count)) return null;
+    return earlier.count + tied.count;
+  } catch {
+    return null;
+  }
+}
+
 export function createWaitlistHandler(deps = {}) {
   return async function handler(req, res) {
     if (req.method !== 'POST') {
@@ -103,7 +121,7 @@ export function createWaitlistHandler(deps = {}) {
         return sendPlainError(res, 500, 'Unable to save your waitlist request right now.');
       }
 
-      const beforeCount = Number(reg.before_count ?? 0);
+      const beforeCount = await countEarlierRegistrations(supabase, reg.signup_id);
 
       if (requireConfirm && reg.should_send_email) {
         const confirmTok = createSignedToken({

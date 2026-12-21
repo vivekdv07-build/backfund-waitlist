@@ -100,7 +100,7 @@ function makeEmailRecorder({ shouldFail = false } = {}) {
 }
 
 describe('Waitlist API routes', () => {
-  it('handles both Business owner and Investor submissions with accurate per-role before counts', async () => {
+  it('handles both Business owner and Investor submissions with accurate combined before counts', async () => {
     const supabase = createMockSupabase();
     const emails = makeEmailRecorder();
     const handler = createWaitlistHandler({
@@ -165,7 +165,7 @@ describe('Waitlist API routes', () => {
     );
 
     expect(res3.statusCode).toBe(200);
-    expect(res3.json()).toEqual({ ok: true, before: 0 });
+    expect(res3.json()).toEqual({ ok: true, before: 2 });
     expect(emails.sentConfirmations).toHaveLength(3);
   });
 
