@@ -1207,3 +1207,6 @@ footer p:last-child {
 }
 .logo img { display: block; width: 104px; height: auto; }
 footer .logo { display: inline-flex; }
+
+/* Header logo size */
+.bar .logo img { width: 136px; }
