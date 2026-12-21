@@ -1209,4 +1209,10 @@ footer p:last-child {
 footer .logo { display: inline-flex; }
 
 /* Header logo size */
+.bar .logo { background: #fff; padding: 0; border: 0; border-radius: 0; }
 .bar .logo img { width: 136px; }
+footer .logo { width: fit-content; max-width: 100%; }
+@media (max-width: 480px) {
+  .bar .logo img { width: clamp(100px, 30vw, 136px); }
+  footer .logo img { width: 90px; }
+}

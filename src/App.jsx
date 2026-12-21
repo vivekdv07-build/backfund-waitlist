@@ -15,7 +15,7 @@ export default function App() {
       <div className="bar">
         <div className="wrap">
           <a className="logo" href="#top">
-              <img src="/brand/backfund-white.svg" alt="Backfund" />
+              <img src="/brand/backfund-navy.svg" alt="Backfund" />
             </a>
           <nav aria-label="Main">
             <a className="link" href="#how">
