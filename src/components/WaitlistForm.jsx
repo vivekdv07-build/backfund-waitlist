@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   AMOUNT_OPTIONS,
   BIGGEST_PROBLEM_OPTIONS,
@@ -73,6 +73,16 @@ export default function WaitlistForm({ role, onRoleChange, step, onStepChange })
   const ageRef = useRef(null);
   const cityRef = useRef(null);
   const successRef = useRef(null);
+  const welcomeDialogRef = useRef(null);
+  const [showWelcome, setShowWelcome] = useState(false);
+
+  useEffect(() => {
+    const dialog = welcomeDialogRef.current;
+    if (showWelcome && dialog && !dialog.open) {
+      if (typeof dialog.showModal === 'function') dialog.showModal();
+      else dialog.setAttribute('open', '');
+    }
+  }, [showWelcome]);
 
   const isInvestor = role === 'Investor';
 
@@ -249,24 +259,13 @@ export default function WaitlistForm({ role, onRoleChange, step, onStepChange })
         email: form.email.trim(),
         before: typeof data?.before === 'number' ? Math.floor(data.before) : null
       });
+      setShowWelcome(true);
       const joinedUrl = new URL(window.location.href);
       joinedUrl.searchParams.set('joined', '1');
       joinedUrl.hash = 'join';
       window.history.replaceState(window.history.state, '', joinedUrl);
 
-      if (typeof cardRef.current?.scrollIntoView === 'function') {
-        cardRef.current.scrollIntoView({
-          behavior: prefersReducedMotion() ? 'auto' : 'smooth',
-          block: 'start'
-        });
-      }
-      setTimeout(() => {
-        try {
-          successRef.current?.focus({ preventScroll: true });
-        } catch {
-          successRef.current?.focus();
-        }
-      }, 0);
+
     } catch {
       setSubmitError(
         'Something went wrong and your details weren’t saved. Please check your connection and try again. What you entered is still here.'
@@ -284,6 +283,12 @@ export default function WaitlistForm({ role, onRoleChange, step, onStepChange })
       submitForm(true);
     }
   }
+
+  const welcomeCount = successData?.before;
+  const welcomeRole = successData?.role === 'Investor' ? 'investor' : 'business owner';
+  const welcomeMessage = typeof welcomeCount === 'number' && Number.isFinite(welcomeCount) && welcomeCount >= 0
+    ? welcomeCount + ' ' + welcomeRole + (welcomeCount === 1 ? '' : 's') + ' joined the waitlist before you.'
+    : 'Your waitlist registration is complete.';
 
   let countMessage = '';
   if (
@@ -914,6 +919,26 @@ export default function WaitlistForm({ role, onRoleChange, step, onStepChange })
         </div>
       </form>
 
+      {showWelcome && (
+        <dialog
+          ref={welcomeDialogRef}
+          className="waitlist-welcome"
+          aria-labelledby="waitlist-welcome-title"
+          aria-describedby="waitlist-welcome-count"
+          onClose={() => setShowWelcome(false)}
+        >
+          <h2 id="waitlist-welcome-title">Registration submitted</h2>
+          <p id="waitlist-welcome-count">{welcomeMessage}</p>
+          <p>Explore the Backfund MVP preview while you wait.</p>
+          <div className="waitlist-welcome-actions">
+            <a className="btn" href="/mvp.html">View MVP</a>
+            <button className="linkbtn" type="button" onClick={() => setShowWelcome(false)}>
+              Back to waitlist
+            </button>
+          </div>
+        </dialog>
+      )}
+
       <div
         className="success"
         id="success"
@@ -930,7 +955,7 @@ export default function WaitlistForm({ role, onRoleChange, step, onStepChange })
               : ''}
         </p>
         <p id="success-count" className="count" hidden={!countMessage}>
-          {countMessage}
+          {showWelcome ? '' : countMessage}
         </p>
         <p>
           Joining doesn’t guarantee an introduction, investment or funding. We’ll be in touch about
