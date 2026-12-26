@@ -214,3 +214,15 @@ dialog{margin:auto auto 0;width:100%;max-width:100%;border-radius:16px 16px 0 0;
 
 .brand .mk { display: block; width: 28px; height: 28px; border-radius: 50%; background: none; }
 .brand .bn { width: 94px; height: auto; }
+
+/* Compact phone header */
+@media (max-width: 420px) {
+  .top { width: 100%; max-width: 100%; gap: 4px; padding-left: 7px; padding-right: 7px; overflow: hidden; }
+  .return-link { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; font-size: .68rem; padding-left: 2px; padding-right: 2px; }
+  .brand { flex: 0 0 26px; width: 26px; gap: 0; }
+  .brand .mk { width: 26px; height: 26px; }
+  .sw { flex: 0 0 auto; padding: 2px; }
+  .sw button { min-height: 30px; padding: 4px 5px; font-size: .71rem; white-space: nowrap; }
+  .ib { flex: 0 0 30px; width: 30px; height: 34px; }
+  .me { flex: 0 0 30px; width: 30px; height: 30px; }
+}
